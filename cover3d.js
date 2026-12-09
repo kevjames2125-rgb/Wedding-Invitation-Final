@@ -1003,16 +1003,13 @@
 
     return {
       ready: readyPromise,
-      open(callback) {
-        try {
-          if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
-            DeviceOrientationEvent.requestPermission().catch(() => {});
-          }
-        } catch (error) { /* sans importance */ }
-        doneCallback = callback;
-        if (ready) openStart = performance.now() / 1000;
-        else queued = true;
-      },
+      
+open(callback) {
+  doneCallback = callback;
+  if (ready) openStart = performance.now() / 1000;
+  else queued = true;
+},
+
       reset() {
         openStart = null;
         doneCallback = null;

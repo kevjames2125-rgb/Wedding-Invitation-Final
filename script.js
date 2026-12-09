@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Set title and wedding details.
   if (config.groomName && config.brideName) {
-    document.title = `${config.brideName} & ${config.groomName} | Cérémonie du Nikah`;
+    document.title = `${config.brideName} & ${config.groomName} | The Cérémonie`;
   }
   const timeLabel = $("#weddingTimeLabel");
   if (timeLabel && config.time) timeLabel.textContent = config.time;

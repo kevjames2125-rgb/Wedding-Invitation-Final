@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#350812">
+  <meta name="description" content="Invitation à la cérémonie du Nikah de Hafsa et Youssef.">
+  <title>Hafsa &amp; Youssef | Cérémonie du Nikah</title>
+  <link rel="stylesheet" href="fonts.css?v=20261209-5">
+  <link rel="stylesheet" href="style.css?v=20261209-5">
+  <style>
+    html { background: #170408; }
+    html:not(.site-ready) body { visibility: hidden; }
+    html.site-ready body { visibility: visible; animation: siteAppear .28s ease-out both; }
+    @keyframes siteAppear { from { opacity: .72; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { html.site-ready body { animation: none; } }
+  </style>
+  <script src="three.min.js?v=20261209-5" defer></script>
+  <script src="cover3d.js?v=20261209-5" defer></script>
+  <script src="config.js?v=20261209-5" defer></script>
+  <script src="script.js?v=20261209-5" defer></script>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <main class="wedding-site">
+
+    <!-- PAGE 1: 3D SATIN ENVELOPE (dessinée en WebGL par cover3d.js) -->
+    <section class="page cover-page" id="cover" aria-label="Invitation à la cérémonie du Nikah de Hafsa et Youssef — toucher le médaillon pour ouvrir">
+      <div class="cover-fallback" aria-hidden="true"><span>H <i>&amp;</i> Y</span></div>
+      <canvas id="coverCanvas" aria-hidden="true"></canvas>
+      <button class="monogram-seal" id="openInvitation" type="button" aria-label="Ouvrir l'invitation"></button>
+      <p class="tap-to-open">TAP TO OPEN</p>
+      <p class="tap-arabic" dir="rtl">اضغط على الخاتم لفتح الدعوة</p>
+    </section>
+
+    <!-- PAGE 2: BISMILLAH / QURAN -->
+    <section class="page bismillah-page" id="bismillahPage">
+      <div class="page-topline"><span>02</span><i></i><span>بِسْمِ اللَّهِ</span></div>
+      <div class="parchment-card sacred-card reveal">
+        <div class="card-corner corner-tl"></div><div class="card-corner corner-tr"></div>
+        <div class="card-corner corner-bl"></div><div class="card-corner corner-br"></div>
+        <div class="sacred-emblem" aria-hidden="true">❧</div>
+        <p class="bismillah-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <div class="gold-rule"><span>✦</span></div>
+        <p class="quran-verse" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <p class="verse-reference" dir="rtl">سورة الروم — الآية ٢١</p>
+        <div class="gold-rule lower-rule"><span>❦</span></div>
+        <p class="sacred-welcome" dir="rtl">بكل الحب والفرح، نتشرف بمشاركتكم فرحة عقد قراننا</p>
+        <svg class="wedding-rings-mark" viewBox="0 0 100 58" role="img" aria-label="Deux alliances entrelacées">
+          <defs><linearGradient id="ringGoldSacred" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bb"/><stop offset=".48" stop-color="#c79b4d"/><stop offset="1" stop-color="#8b612c"/></linearGradient></defs>
+          <circle cx="39" cy="31" r="19" fill="none" stroke="url(#ringGoldSacred)" stroke-width="4.2"/>
+          <circle cx="61" cy="31" r="19" fill="none" stroke="url(#ringGoldSacred)" stroke-width="4.2"/>
+          <path d="M49 8l2.8 5.5 5.8 2.8-5.8 2.8-2.8 5.5-2.8-5.5-5.8-2.8 5.8-2.8z" fill="#e6c27c"/>
+        </svg>
+        <div class="sacred-names" lang="fr"><span data-config="brideName">Hafsa</span><b>&amp;</b><span data-config="groomName">Youssef</span></div>
+        <div class="sacred-names sacred-names-arabic" dir="rtl" lang="ar"><span data-config="brideNameArabic">حفصة</span><b>و</b><span data-config="groomNameArabic">يوسف</span></div>
+      </div>
+      <button class="next-page" type="button" data-next="welcome">CONTINUER <span>↓</span></button>
+    </section>
+
+    <!-- PAGE 3: WELCOME / DATE / COUNTDOWN -->
+    <section class="page welcome-page" id="welcome">
+      <div class="page-topline"><span>03</span><i></i><span>THE CEREMONY</span></div>
+      <div class="welcome-arch" aria-hidden="true"></div>
+      <div class="lantern-icon" aria-hidden="true">✧</div>
+      <div class="welcome-content reveal">
+        <p class="section-kicker">AVEC JOIE ET GRATITUDE</p>
+        <h2 class="welcome-title" data-config="welcomeTitle">Une journée bénie à partager</h2>
+        <p class="welcome-description" data-config="welcomeText">À l'occasion de la cérémonie de notre union, votre présence serait pour nous le plus précieux des cadeaux et l'expression d'un bonheur partagé.</p>
+
+        <div class="date-card">
+          <div class="date-item">
+            <span class="date-symbol"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.6l.95 1.9 2.1.3-1.5 1.5.35 2.1-1.9-1-1.9 1 .35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="date-label" id="weddingWeekday">DATE</span>
+            <strong id="weddingDateLabel">13 Décembre 2026</strong>
+          </div>
+          <span class="date-divider"></span>
+          <div class="date-item">
+            <span class="date-symbol"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/></svg></span>
+            <span class="date-label">HEURE</span>
+            <strong id="weddingTimeLabel">17:00</strong>
+            <small>Cérémonie</small>
+          </div>
+        </div>
+
+        <p class="welcome-arabic" dir="rtl">يسرّنا حضوركم ومشاركتكم فرحة عقد قراننا</p>
+
+        <div class="countdown-card" aria-label="Compte à rebours">
+          <div class="countdown-item"><strong id="days">00</strong><span>DAYS</span></div>
+          <div class="countdown-item"><strong id="hours">00</strong><span>HOURS</span></div>
+          <div class="countdown-item"><strong id="minutes">00</strong><span>MINUTES</span></div>
+          <div class="countdown-item"><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p class="countdown-note" id="countdownNote" aria-live="polite">Nous avons hâte de célébrer avec vous.</p>
+      </div>
+      <button class="next-page" type="button" data-next="location">DÉCOUVRIR LE LIEU <span>↓</span></button>
+    </section>
+
+    <!-- PAGE 4: LOCATION -->
+    <section class="page location-page" id="location">
+      <div class="page-topline"><span>04</span><i></i><span>THE VENUE</span></div>
+      <div class="section-heading reveal">
+        <span class="section-kicker">WE WILL BE WAITING FOR YOU</span>
+        <h2>LOCALISATION</h2>
+        <span class="heading-ornament">✦ ❦ ✦</span>
+      </div>
+      <div class="location-card reveal">
+        <div class="location-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18M5.5 20.5V12M18.5 20.5V12M5.5 12h13M9.5 20.5v-4.5a2.5 2.5 0 015 0v4.5M7.5 12a4.5 4.5 0 019 0M12 3.2v3.3M3.8 12l1.7-2.2 1.7 2.2M16.8 12l1.7-2.2 1.7 2.2"/></svg></div>
+        <div class="venue-name-block"><h3 data-config="venueName">Salle Cleopatra</h3><p class="venue-name-arabic" dir="rtl" lang="ar" data-config="venueNameArabic">قاعة كليوبترا</p></div>
+      </div>
+      <div class="location-description reveal">
+        <span class="pin-icon"><svg class="ico pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <p data-config="venueDescription">Retrouvez l'emplacement exact de la salle en ouvrant Google Maps.</p>
+        <a class="maps-button" id="mapsButton" href="https://maps.app.goo.gl/TVCNhohPtAMf8zqS7" target="_blank" rel="noopener noreferrer">VOIR L'EMPLACEMENT <span>↗</span></a>
+      </div>
+      <a class="map-frame map-preview reveal" id="mapPreview" href="https://maps.app.goo.gl/TVCNhohPtAMf8zqS7" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'emplacement exact sur Google Maps">
+        <svg class="map-preview-roads" viewBox="0 0 620 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-30 72 C80 115 110 18 225 54 S360 154 470 108 S590 25 670 68"/>
+          <path d="M-20 232 C74 185 150 263 250 214 S390 120 490 183 S590 262 670 222"/>
+          <path d="M92 -20 C115 65 180 86 175 160 S130 253 165 330"/>
+          <path d="M420 -20 C390 53 450 98 425 162 S365 245 405 330"/>
+          <path d="M275 -20 C290 65 260 113 300 160 S350 245 330 330"/>
+          <path class="map-preview-road-main" d="M-20 150 C110 130 175 168 275 145 S455 105 650 150"/>
+        </svg>
+        <span class="map-preview-park park-one"></span><span class="map-preview-park park-two"></span>
+        <span class="map-preview-pin" aria-hidden="true"><svg viewBox="0 0 32 42"><path d="M16 40S3 24 3 15a13 13 0 1 1 26 0c0 9-13 25-13 25Z"/><circle cx="16" cy="15" r="4.5"/></svg></span>
+        <span class="map-preview-copy"><span class="map-preview-kicker">LOCALISATION</span><strong>Emplacement de la cérémonie</strong><small>Appuyez pour ouvrir le lieu exact sur Google Maps</small></span>
+        <span class="map-preview-open" aria-hidden="true">↗</span>
+      </a>
+      <button class="next-page" type="button" data-next="childrenNotice">CONTINUER <span>↓</span></button>
+    </section>
+
+    <!-- PAGE 5: ADULTS-ONLY NOTICE -->
+    <section class="page notice-page" id="childrenNotice">
+      <div class="page-topline"><span>05</span><i></i><span>A KIND REQUEST</span></div>
+      <div class="notice-card reveal">
+        <div class="notice-bird" aria-hidden="true">❧</div>
+        <p class="notice-arabic-title" dir="rtl" data-config="adultsTitle">المناسبة للكبار فقط</p>
+        <div class="gold-rule"><span>✦</span></div>
+        <p class="notice-french" data-config="adultsMessageFrench">Afin de permettre à chacun de profiter pleinement de cette belle célébration, nous avons choisi de réserver notre cérémonie aux adultes uniquement.</p>
+        <div class="ornament-divider">❧ ❖ ❧</div>
+        <p class="notice-arabic" dir="rtl" data-config="adultsMessageArabic">حرصاً منا على أن يستمتع الجميع بأجواء هذه المناسبة المباركة، نرجو أن تكون مراسم عقد قراننا مخصصة للكبار فقط. نشكركم من القلب على حسن تفهمكم.</p>
+      </div>
+      <button class="next-page" type="button" data-next="noPhotography">CONTINUER <span>↓</span></button>
+    </section>
+
+    <!-- PAGE 6: NO PHOTOGRAPHY -->
+    <section class="page photography-page" id="noPhotography">
+      <div class="page-topline"><span>06</span><i></i><span>PLEASE ENJOY THE MOMENT</span></div>
+      <div class="no-photo-card reveal">
+        <div class="no-photo-stamp"><span class="no-photo-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span><span class="slash"></span></div>
+        <span class="comic-burst burst-one" aria-hidden="true">✦</span>
+        <span class="comic-burst burst-two" aria-hidden="true">✧</span>
+        <p class="no-photo-kicker">A LITTLE REQUEST</p>
+        <h2 class="no-photo-title">NO PHOTOS, PLEASE</h2>
+        <p class="no-photo-arabic-title" dir="rtl">ممنوع التصوير</p>
+        <div class="gold-rule"><span>❦</span></div>
+        <p class="no-photo-french" data-config="noPhotoFrench">Pour profiter pleinement de cet instant précieux, nous vous prions de ne prendre ni photos ni vidéos pendant la cérémonie. Merci de vivre chaque moment avec nous.</p>
+        <p class="no-photo-arabic" dir="rtl" data-config="noPhotoArabic">حرصاً على الاستمتاع بكل لحظة من هذه المناسبة الجميلة، نرجو منكم عدم التقاط الصور أو تسجيل الفيديوهات أثناء مراسم عقد القران. شكراً لتفهمكم ومشاركتنا هذه اللحظات.</p>
+        <div class="memory-ribbon"><span>LIVE THE MOMENT</span><b>♥</b><span>احفظوا اللحظة في قلوبكم</span></div>
+      </div>
+      <button class="next-page" type="button" data-next="rsvp">CONFIRMER VOTRE PRÉSENCE <span>↓</span></button>
+    </section>
+
+    <!-- PAGE 7: RSVP -->
+    <section class="page rsvp-page" id="rsvp">
+      <div class="page-topline"><span>07</span><i></i><span>RSVP</span></div>
+      <div class="rsvp-card reveal">
+        <div class="rsvp-emblem">✦</div>
+        <h2 class="rsvp-arabic-title" dir="rtl" data-config="rsvpArabicTitle">يرجى تأكيد حضوركم لعقد قراننا، وشكراً لكم</h2>
+        <p class="rsvp-intro">Nous vous prions de confirmer votre présence à notre cérémonie.</p>
+        <form id="rsvpForm">
+          <label for="guestName" data-config="guestNameLabel">Nom et prénom</label>
+          <input type="text" id="guestName" name="guestName" required maxlength="100" autocomplete="name">
+
+          <fieldset class="attendance-fieldset">
+            <legend data-config="attendanceLabel">Votre réponse :</legend>
+            <label class="choice-card"><input type="radio" name="attendance" value="yes" required><span data-config="acceptLabel">Oui, je viendrai avec plaisir.</span></label>
+            <label class="choice-card"><input type="radio" name="attendance" value="no"><span data-config="declineLabel">Avec regret, je ne pourrai pas.</span></label>
+          </fieldset>
+
+          <label for="guestMessage" data-config="messageLabel">Un petit message (optionnel)</label>
+          <textarea id="guestMessage" name="guestMessage" rows="4" maxlength="500"></textarea>
+          <button class="submit-rsvp" type="submit"><span data-config="submitButton">ENVOYER MA RÉPONSE</span><i aria-hidden="true">✦</i></button>
+          <p class="rsvp-privacy">Vos informations seront utilisées uniquement pour l'organisation de notre célébration.</p>
+        </form>
+      </div>
+      <footer class="wedding-footer">
+        <div class="footer-ornament">✦ ❦ ✦</div>
+        <p class="footer-names" lang="fr"><span data-config="brideName">Hafsa</span> <b>&amp;</b> <span data-config="groomName">Youssef</span></p>
+        <p class="footer-names-arabic" dir="rtl" lang="ar"><span data-config="brideNameArabic">حفصة</span> <b>و</b> <span data-config="groomNameArabic">يوسف</span></p>
+        <svg class="wedding-rings-mark footer-rings" viewBox="0 0 100 58" aria-hidden="true">
+          <defs><linearGradient id="ringGoldFooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bb"/><stop offset=".48" stop-color="#c79b4d"/><stop offset="1" stop-color="#8b612c"/></linearGradient></defs>
+          <circle cx="39" cy="31" r="19" fill="none" stroke="url(#ringGoldFooter)" stroke-width="4.2"/>
+          <circle cx="61" cy="31" r="19" fill="none" stroke="url(#ringGoldFooter)" stroke-width="4.2"/>
+          <path d="M49 8l2.8 5.5 5.8 2.8-5.8 2.8-2.8 5.5-2.8-5.5-5.8-2.8 5.8-2.8z" fill="#e6c27c"/>
+        </svg>
+        <p class="footer-thanks">Merci de partager ce moment précieux avec nous.</p>
+      </footer>
+      <button class="back-to-top" type="button" data-next="cover">↑ RETOUR AU DÉBUT</button>
+    </section>
+
+  </main>
+
+  <!-- RSVP POPUP -->
+  <dialog class="rsvp-dialog" id="rsvpDialog">
+    <div class="dialog-ornament">✦ ❦ ✦</div>
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="Fermer">×</button>
+    <h2 id="dialogTitle">Merci !</h2>
+    <p id="dialogMessage">Votre réponse est prête.</p>
+    <button class="dialog-ok" id="dialogOk" type="button">D'ACCORD</button>
+  </dialog>
+  <div class="page-progress" aria-hidden="true"><span id="pageProgressBar"></span></div>
+</body>
+</html>
